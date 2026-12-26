@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://year-2-term-2-backend-project-lg-11.onrender.com/api";
 
 const DEFAULT_FOODS = [
   { name: "Veg Burger", description: "Fresh vegetable burger with cheese", price: 60, stock: 20, emoji: "🍔" },
