@@ -5,37 +5,35 @@ import "./App.css";
 const API_URL =
   "https://year-2-term-2-backend-project-lg-11.onrender.com/api";
 
-// 28 unique food items: 10 original + 18 new.
 const DEFAULT_FOODS = [
-  { name: "Veg Burger", description: "Fresh vegetable burger with cheese", price: 60, stock: 20, emoji: "🍔" },
-  { name: "Chicken Burger", description: "Crispy chicken burger", price: 100, stock: 15, emoji: "🍔" },
-  { name: "Veg Pizza", description: "Cheesy vegetable pizza", price: 120, stock: 12, emoji: "🍕" },
-  { name: "Chicken Pizza", description: "Chicken pizza with extra cheese", price: 160, stock: 10, emoji: "🍕" },
-  { name: "French Fries", description: "Crispy golden french fries", price: 50, stock: 25, emoji: "🍟" },
-  { name: "Sandwich", description: "Grilled vegetable sandwich", price: 50, stock: 20, emoji: "🥪" },
-  { name: "Masala Dosa", description: "South Indian crispy masala dosa", price: 70, stock: 15, emoji: "🥞" },
-  { name: "Chicken Biryani", description: "Delicious spicy chicken biryani", price: 150, stock: 10, emoji: "🍛" },
-  { name: "Veg Fried Rice", description: "Vegetable fried rice", price: 90, stock: 15, emoji: "🍚" },
-  { name: "Cold Coffee", description: "Chilled creamy cold coffee", price: 60, stock: 20, emoji: "🥤" },
-
-  { name: "Paneer Biryani", description: "Aromatic basmati rice with soft paneer", price: 140, stock: 15, emoji: "🍛" },
-  { name: "Egg Biryani", description: "Spicy biryani served with boiled eggs", price: 120, stock: 15, emoji: "🥚" },
-  { name: "Chicken Fried Rice", description: "Fried rice with chicken and vegetables", price: 130, stock: 15, emoji: "🍚" },
-  { name: "Chicken Noodles", description: "Stir-fried noodles with chicken", price: 130, stock: 15, emoji: "🍜" },
-  { name: "Veg Hakka Noodles", description: "Chinese-style noodles with vegetables", price: 100, stock: 15, emoji: "🍜" },
-  { name: "Farmhouse Pizza", description: "Pizza topped with onion, capsicum and tomato", price: 180, stock: 10, emoji: "🍕" },
-  { name: "Peri Peri Fries", description: "Crispy fries with spicy peri peri seasoning", price: 80, stock: 15, emoji: "🍟" },
-  { name: "Chicken Momos", description: "Steamed dumplings filled with chicken", price: 100, stock: 15, emoji: "🥟" },
-  { name: "Veg Momos", description: "Steamed dumplings filled with vegetables", price: 80, stock: 15, emoji: "🥟" },
-  { name: "Chicken Shawarma", description: "Chicken wrapped in soft flatbread", price: 100, stock: 12, emoji: "🌯" },
-  { name: "Idli Sambar", description: "Soft idlis served with hot sambar", price: 40, stock: 20, emoji: "🍽️" },
-  { name: "Poori Masala", description: "Fluffy pooris with potato curry", price: 60, stock: 15, emoji: "🍽️" },
-  { name: "Chicken 65", description: "Spicy crispy fried chicken pieces", price: 140, stock: 12, emoji: "🍗" },
-  { name: "Paneer Butter Masala", description: "Paneer cubes in creamy tomato gravy", price: 130, stock: 10, emoji: "🍛" },
-  { name: "Chocolate Brownie", description: "Rich and soft chocolate brownie", price: 70, stock: 10, emoji: "🍫" },
-  { name: "Chocolate Milkshake", description: "Chilled creamy chocolate milkshake", price: 90, stock: 15, emoji: "🥤" },
-  { name: "Fresh Lime Soda", description: "Refreshing sweet and salted lime soda", price: 40, stock: 20, emoji: "🍋" },
-  { name: "Veg Pulao", description: "Fragrant basmati rice with mixed vegetables", price: 100, stock: 15, emoji: "🍚" }
+  { name: "Veg Burger", description: "Fresh vegetable burger with cheese", price: 60, stock: 20 },
+  { name: "Chicken Burger", description: "Crispy chicken burger", price: 100, stock: 15 },
+  { name: "Veg Pizza", description: "Cheesy vegetable pizza", price: 120, stock: 12 },
+  { name: "Chicken Pizza", description: "Chicken pizza with extra cheese", price: 160, stock: 10 },
+  { name: "French Fries", description: "Crispy golden french fries", price: 50, stock: 25 },
+  { name: "Sandwich", description: "Grilled vegetable sandwich", price: 50, stock: 20 },
+  { name: "Masala Dosa", description: "South Indian crispy masala dosa", price: 70, stock: 15 },
+  { name: "Chicken Biryani", description: "Delicious spicy chicken biryani", price: 150, stock: 10 },
+  { name: "Veg Fried Rice", description: "Vegetable fried rice", price: 90, stock: 15 },
+  { name: "Cold Coffee", description: "Chilled creamy cold coffee", price: 60, stock: 20 },
+  { name: "Paneer Biryani", description: "Aromatic basmati rice with soft paneer", price: 140, stock: 15 },
+  { name: "Egg Biryani", description: "Spicy biryani served with boiled eggs", price: 120, stock: 15 },
+  { name: "Chicken Fried Rice", description: "Fried rice with chicken and vegetables", price: 130, stock: 15 },
+  { name: "Chicken Noodles", description: "Stir-fried noodles with chicken", price: 130, stock: 15 },
+  { name: "Veg Hakka Noodles", description: "Chinese-style noodles with vegetables", price: 100, stock: 15 },
+  { name: "Farmhouse Pizza", description: "Pizza topped with onion, capsicum and tomato", price: 180, stock: 10 },
+  { name: "Peri Peri Fries", description: "Crispy fries with spicy peri peri seasoning", price: 80, stock: 15 },
+  { name: "Chicken Momos", description: "Steamed dumplings filled with chicken", price: 100, stock: 15 },
+  { name: "Veg Momos", description: "Steamed dumplings filled with vegetables", price: 80, stock: 15 },
+  { name: "Chicken Shawarma", description: "Chicken wrapped in soft flatbread", price: 100, stock: 12 },
+  { name: "Idli Sambar", description: "Soft idlis served with hot sambar", price: 40, stock: 20 },
+  { name: "Poori Masala", description: "Fluffy pooris with potato curry", price: 60, stock: 15 },
+  { name: "Chicken 65", description: "Spicy crispy fried chicken pieces", price: 140, stock: 12 },
+  { name: "Paneer Butter Masala", description: "Paneer cubes in creamy tomato gravy", price: 130, stock: 10 },
+  { name: "Chocolate Brownie", description: "Rich and soft chocolate brownie", price: 70, stock: 10 },
+  { name: "Chocolate Milkshake", description: "Chilled creamy chocolate milkshake", price: 90, stock: 15 },
+  { name: "Fresh Lime Soda", description: "Refreshing sweet and salted lime soda", price: 40, stock: 20 },
+  { name: "Veg Pulao", description: "Fragrant basmati rice with mixed vegetables", price: 100, stock: 15 }
 ];
 
 const FOOD_IMAGES = {
@@ -69,8 +67,12 @@ const FOOD_IMAGES = {
   "Veg Pulao": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=700"
 };
 
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700";
+
 function App() {
   const [page, setPage] = useState("login");
+  const [loginRole, setLoginRole] = useState("customer");
 
   const [user, setUser] = useState(() => {
     try {
@@ -80,7 +82,10 @@ function App() {
     }
   });
 
-  const [token, setToken] = useState(() => localStorage.getItem("token") || "");
+  const [token, setToken] = useState(
+    () => localStorage.getItem("token") || ""
+  );
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -137,21 +142,39 @@ function App() {
     setMessage("");
 
     try {
-      const endpoint = page === "login" ? "/auth/login" : "/auth/register";
+      const isLogin = page === "login";
+      const endpoint = isLogin ? "/auth/login" : "/auth/register";
 
-      const body = page === "login"
-        ? { email, password }
-        : { name, email, password, role: "user" };
+      const body = isLogin
+        ? { email: email.trim(), password, role: loginRole }
+        : { name: name.trim(), email: email.trim(), password };
 
       const data = await api(endpoint, "POST", body);
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+      if (isLogin) {
+        if (!data.token || !data.user) {
+          throw new Error("The server did not return a valid login session.");
+        }
 
-      setToken(data.token);
-      setUser(data.user);
-      setActiveTab("menu");
-      setMessage("Welcome to CanteenHub!");
+        if (data.user.role !== loginRole) {
+          throw new Error("The selected account type does not match your account.");
+        }
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        setToken(data.token);
+        setUser(data.user);
+        setActiveTab("menu");
+        setCart({});
+        setMessage("Welcome to CanteenHub!");
+      } else {
+        setMessage("Registration successful! You can now sign in as a Customer.");
+        setPage("login");
+        setLoginRole("customer");
+        setName("");
+        setPassword("");
+      }
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -169,8 +192,10 @@ function App() {
     setOrders([]);
     setCart({});
     setPage("login");
+    setLoginRole("customer");
     setActiveTab("menu");
     setMessage("");
+    setPassword("");
   }
 
   async function loadDashboard() {
@@ -179,7 +204,6 @@ function App() {
     try {
       let foodData = await api("/items");
 
-      // Seed missing foods only when staff logs in.
       if (user.role === "staff") {
         const existingNames = new Set(
           foodData.map(item => item.name.trim().toLowerCase())
@@ -199,10 +223,7 @@ function App() {
 
               existingNames.add(normalizedName);
             } catch (error) {
-              console.error(
-                `Could not add ${food.name}:`,
-                error.message
-              );
+              console.error(`Could not add ${food.name}:`, error.message);
             }
           }
         }
@@ -223,6 +244,8 @@ function App() {
     if (token && user) {
       loadDashboard();
     }
+    // Dashboard refreshes when the signed-in session changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, user]);
 
   function addToCart(item) {
@@ -416,14 +439,14 @@ function App() {
   }
 
   function foodImage(item) {
-    return FOOD_IMAGES[item.name] ||
-      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700";
+    return FOOD_IMAGES[item.name] || FALLBACK_IMAGE;
   }
 
   if (!user || !token) {
     return (
       <div className="auth-page">
-        <div className="auth-background" />
+        <div className="auth-decoration auth-decoration-one" />
+        <div className="auth-decoration auth-decoration-two" />
 
         <form className="auth-card" onSubmit={handleAuth}>
           <div className="brand-mark">🍴</div>
@@ -436,6 +459,37 @@ function App() {
           <h2>
             {page === "login" ? "Welcome back!" : "Create your account"}
           </h2>
+
+          {page === "login" && (
+            <div className="role-selection">
+              <label>Choose account type</label>
+              <div className="role-options">
+                <button
+                  type="button"
+                  className={`role-btn ${loginRole === "customer" ? "active" : ""}`}
+                  onClick={() => {
+                    setLoginRole("customer");
+                    setMessage("");
+                  }}
+                >
+                  <span>🛍️</span>
+                  Customer
+                </button>
+
+                <button
+                  type="button"
+                  className={`role-btn ${loginRole === "staff" ? "active" : ""}`}
+                  onClick={() => {
+                    setLoginRole("staff");
+                    setMessage("");
+                  }}
+                >
+                  <span>👨‍🍳</span>
+                  Staff
+                </button>
+              </div>
+            </div>
+          )}
 
           {page === "register" && (
             <>
@@ -470,7 +524,7 @@ function App() {
             required
           />
 
-          {message && <div className="message">{message}</div>}
+          {message && <div className="message auth-message">{message}</div>}
 
           <button
             className="primary-button full-button"
@@ -480,8 +534,8 @@ function App() {
             {loading
               ? "Please wait..."
               : page === "login"
-                ? "Sign In →"
-                : "Create Account →"}
+                ? `Sign In as ${loginRole === "staff" ? "Staff" : "Customer"} →`
+                : "Create Customer Account →"}
           </button>
 
           <p className="auth-switch">
@@ -499,6 +553,12 @@ function App() {
               {page === "login" ? " Create account" : " Sign in"}
             </button>
           </p>
+
+          {page === "register" && (
+            <p className="registration-note">
+              New registrations are created as Customer accounts.
+            </p>
+          )}
         </form>
       </div>
     );
@@ -622,9 +682,7 @@ function App() {
                 {categories.map(item => (
                   <button
                     key={item.name}
-                    className={`category-chip ${
-                      category === item.name ? "active" : ""
-                    }`}
+                    className={`category-chip ${category === item.name ? "active" : ""}`}
                     onClick={() => setCategory(item.name)}
                   >
                     <span>{item.icon}</span> {item.name}
@@ -642,47 +700,29 @@ function App() {
                         alt={item.name}
                         loading="lazy"
                         onError={e => {
-                          e.currentTarget.src =
-                            "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700";
+                          e.currentTarget.src = FALLBACK_IMAGE;
                         }}
                       />
 
-                      <span
-                        className={`stock-tag ${
-                          item.stock <= 5 ? "low-stock" : ""
-                        }`}
-                      >
-                        {item.stock > 0
-                          ? `${item.stock} available`
-                          : "Sold out"}
+                      <span className={`stock-tag ${item.stock <= 5 ? "low-stock" : ""}`}>
+                        {item.stock > 0 ? `${item.stock} available` : "Sold out"}
                       </span>
                     </div>
 
                     <div className="food-details">
-                      <div className="food-category">
-                        {getCategory(item.name)}
-                      </div>
-
+                      <div className="food-category">{getCategory(item.name)}</div>
                       <h3>{item.name}</h3>
                       <p>{item.description}</p>
 
                       <div className="food-card-bottom">
-                        <strong className="food-price">
-                          ₹{item.price}
-                        </strong>
+                        <strong className="food-price">₹{item.price}</strong>
 
                         {isStaff ? (
                           <div className="staff-food-actions">
-                            <button
-                              className="small-action"
-                              onClick={() => updateStock(item)}
-                            >
+                            <button className="small-action" onClick={() => updateStock(item)}>
                               Stock
                             </button>
-                            <button
-                              className="small-action delete-action"
-                              onClick={() => deleteFood(item._id)}
-                            >
+                            <button className="small-action delete-action" onClick={() => deleteFood(item._id)}>
                               Delete
                             </button>
                           </div>
@@ -708,26 +748,10 @@ function App() {
               )}
 
               <div className="benefits-row">
-                <div>
-                  <span>🥗</span>
-                  <strong>Fresh & Tasty</strong>
-                  <small>Made with care</small>
-                </div>
-                <div>
-                  <span>⚡</span>
-                  <strong>Quick Ordering</strong>
-                  <small>Save your time</small>
-                </div>
-                <div>
-                  <span>📦</span>
-                  <strong>Track Orders</strong>
-                  <small>Stay updated</small>
-                </div>
-                <div>
-                  <span>❤️</span>
-                  <strong>Made for You</strong>
-                  <small>Good food, good mood</small>
-                </div>
+                <div><span>🥗</span><strong>Fresh & Tasty</strong><small>Made with care</small></div>
+                <div><span>⚡</span><strong>Quick Ordering</strong><small>Save your time</small></div>
+                <div><span>📦</span><strong>Track Orders</strong><small>Stay updated</small></div>
+                <div><span>❤️</span><strong>Made for You</strong><small>Good food, good mood</small></div>
               </div>
             </>
           )}
@@ -738,9 +762,7 @@ function App() {
                 <div>
                   <p className="eyebrow">ALMOST THERE</p>
                   <h2>Your shopping cart</h2>
-                  <p>
-                    Review your favourites before placing your order.
-                  </p>
+                  <p>Review your favourites before placing your order.</p>
                 </div>
               </div>
 
@@ -749,10 +771,7 @@ function App() {
                   <div className="empty-icon">🛒</div>
                   <h2>Your cart is empty</h2>
                   <p>Explore the menu and add something delicious.</p>
-                  <button
-                    className="primary-button"
-                    onClick={() => setActiveTab("menu")}
-                  >
+                  <button className="primary-button" onClick={() => setActiveTab("menu")}>
                     Explore Menu
                   </button>
                 </div>
@@ -762,33 +781,20 @@ function App() {
                     {cartItems.map(item => (
                       <div className="cart-item" key={item._id}>
                         <img src={foodImage(item)} alt={item.name} />
-
                         <div className="cart-item-info">
                           <h3>{item.name}</h3>
                           <p>₹{item.price} each</p>
-
                           <div className="quantity-control">
-                            <button
-                              onClick={() =>
-                                changeQuantity(item._id, -1)
-                              }
-                            >
-                              −
-                            </button>
-
+                            <button onClick={() => changeQuantity(item._id, -1)}>−</button>
                             <strong>{cart[item._id]}</strong>
-
                             <button
                               disabled={cart[item._id] >= item.stock}
-                              onClick={() =>
-                                changeQuantity(item._id, 1)
-                              }
+                              onClick={() => changeQuantity(item._id, 1)}
                             >
                               +
                             </button>
                           </div>
                         </div>
-
                         <strong className="cart-item-price">
                           ₹{item.price * cart[item._id]}
                         </strong>
@@ -799,35 +805,17 @@ function App() {
                   <div className="cart-summary">
                     <p className="eyebrow">ORDER SUMMARY</p>
                     <h2>Your total</h2>
-
-                    <div className="summary-line">
-                      <span>Items</span>
-                      <strong>{cartCount}</strong>
-                    </div>
-
-                    <div className="summary-line">
-                      <span>Subtotal</span>
-                      <strong>₹{cartTotal}</strong>
-                    </div>
-
-                    <div className="summary-line total-line">
-                      <span>Total Amount</span>
-                      <strong>₹{cartTotal}</strong>
-                    </div>
-
+                    <div className="summary-line"><span>Items</span><strong>{cartCount}</strong></div>
+                    <div className="summary-line"><span>Subtotal</span><strong>₹{cartTotal}</strong></div>
+                    <div className="summary-line total-line"><span>Total Amount</span><strong>₹{cartTotal}</strong></div>
                     <button
                       className="primary-button full-button"
                       disabled={loading}
                       onClick={placeOrder}
                     >
-                      {loading
-                        ? "Placing order..."
-                        : "Place My Order →"}
+                      {loading ? "Placing order..." : "Place My Order →"}
                     </button>
-
-                    <p className="secure-note">
-                      ♥ Thank you for choosing CanteenHub!
-                    </p>
+                    <p className="secure-note">♥ Thank you for choosing CanteenHub!</p>
                   </div>
                 </div>
               )}
@@ -840,19 +828,9 @@ function App() {
                 <div>
                   <p className="eyebrow">ORDER UPDATES</p>
                   <h2>{isStaff ? "Customer orders" : "Your orders"}</h2>
-                  <p>
-                    {isStaff
-                      ? "Manage and update customer orders."
-                      : "Your delicious moments, all in one place."}
-                  </p>
+                  <p>{isStaff ? "Manage and update customer orders." : "Your delicious moments, all in one place."}</p>
                 </div>
-
-                <button
-                  className="outline-button"
-                  onClick={loadDashboard}
-                >
-                  ↻ Refresh
-                </button>
+                <button className="outline-button" onClick={loadDashboard}>↻ Refresh</button>
               </div>
 
               {orders.length === 0 ? (
@@ -868,23 +846,15 @@ function App() {
                       <div className="order-top">
                         <div>
                           <span className="eyebrow">ORDER ID</span>
-                          <h3>
-                            #{order._id.slice(-7).toUpperCase()}
-                          </h3>
-
+                          <h3>#{order._id.slice(-7).toUpperCase()}</h3>
                           {isStaff && (
                             <p className="customer-detail">
                               Customer: {order.customer?.name || "Customer"}
-                              {order.customer?.email
-                                ? ` · ${order.customer.email}`
-                                : ""}
+                              {order.customer?.email ? ` · ${order.customer.email}` : ""}
                             </p>
                           )}
                         </div>
-
-                        <span
-                          className={`order-status status-${order.status}`}
-                        >
+                        <span className={`order-status status-${order.status}`}>
                           {order.status}
                         </span>
                       </div>
@@ -892,39 +862,27 @@ function App() {
                       <div className="order-food-list">
                         {(order.items || []).map((food, index) => (
                           <div className="order-food-row" key={index}>
-                            <span>
-                              {food.name} × {food.quantity}
-                            </span>
-                            <strong>
-                              ₹{food.price * food.quantity}
-                            </strong>
+                            <span>{food.name} × {food.quantity}</span>
+                            <strong>₹{food.price * food.quantity}</strong>
                           </div>
                         ))}
                       </div>
 
                       <div className="order-bottom">
                         <strong>Total: ₹{order.totalAmount}</strong>
-
-                        {isStaff &&
-                          order.status !== "prepared" &&
-                          order.status !== "cancelled" && (
-                            <select
-                              className="status-select"
-                              value={order.status}
-                              onChange={e =>
-                                updateOrderStatus(
-                                  order._id,
-                                  e.target.value
-                                )
-                              }
-                            >
-                              <option value="placed">Placed</option>
-                              <option value="accepted">Accepted</option>
-                              <option value="preparing">Preparing</option>
-                              <option value="prepared">Prepared</option>
-                              <option value="cancelled">Cancelled</option>
-                            </select>
-                          )}
+                        {isStaff && order.status !== "prepared" && order.status !== "cancelled" && (
+                          <select
+                            className="status-select"
+                            value={order.status}
+                            onChange={e => updateOrderStatus(order._id, e.target.value)}
+                          >
+                            <option value="placed">Placed</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="prepared">Prepared</option>
+                            <option value="cancelled">Cancelled</option>
+                          </select>
+                        )}
                       </div>
                     </article>
                   ))}
@@ -973,7 +931,6 @@ function App() {
                       required
                     />
                   </div>
-
                   <div>
                     <label>Stock quantity</label>
                     <input
@@ -997,16 +954,12 @@ function App() {
         </div>
 
         <footer className="footer">
-          <strong>CanteenHub.</strong> Made with ♥ for good food and happy
-          campus moments.
+          <strong>CanteenHub.</strong> Made with ♥ for good food and happy campus moments.
         </footer>
       </main>
 
       {!isStaff && cartCount > 0 && activeTab === "menu" && (
-        <button
-          className="floating-cart"
-          onClick={() => setActiveTab("cart")}
-        >
+        <button className="floating-cart" onClick={() => setActiveTab("cart")}>
           🛒 View Cart · {cartCount} items · ₹{cartTotal}
           <span>→</span>
         </button>
