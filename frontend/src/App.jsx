@@ -104,6 +104,7 @@ function App() {
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [menuLoading, setMenuLoading] = useState(false);
 
   const isStaff = user?.role === "staff";
 
@@ -167,7 +168,7 @@ function App() {
         setUser(data.user);
         setActiveTab("menu");
         setCart({});
-        setMessage("Welcome to CanteenHub!");
+        setMessage("");
       } else {
         setMessage("Registration successful! You can now sign in as a Customer.");
         setPage("login");
@@ -198,15 +199,25 @@ function App() {
     setPassword("");
   }
 
+  // UPDATED DASHBOARD LOADING FUNCTION
   async function loadDashboard() {
     if (!token || !user) return;
+
+    setMenuLoading(true);
 
     try {
       let foodData = await api("/items");
 
+      if (!Array.isArray(foodData)) {
+        throw new Error("Invalid menu data received from server.");
+      }
+
+      // Staff accounts automatically add missing default foods.
       if (user.role === "staff") {
         const existingNames = new Set(
-          foodData.map(item => item.name.trim().toLowerCase())
+          foodData
+            .filter(item => item.name)
+            .map(item => item.name.trim().toLowerCase())
         );
 
         for (const food of DEFAULT_FOODS) {
@@ -223,20 +234,44 @@ function App() {
 
               existingNames.add(normalizedName);
             } catch (error) {
-              console.error(`Could not add ${food.name}:`, error.message);
+              console.error(
+                `Could not add ${food.name}:`,
+                error.message
+              );
             }
           }
         }
 
+        // Fetch the updated menu after adding missing items.
         foodData = await api("/items");
       }
 
-      setItems(foodData);
+      if (!Array.isArray(foodData)) {
+        throw new Error("Could not read the updated menu.");
+      }
+
+      // Remove duplicate names from the displayed menu.
+      const uniqueFoods = Array.from(
+        new Map(
+          foodData
+            .filter(item => item && item.name)
+            .map(item => [
+              item.name.trim().toLowerCase(),
+              item
+            ])
+        ).values()
+      );
+
+      setItems(uniqueFoods);
 
       const orderData = await api("/orders");
-      setOrders(orderData);
+      setOrders(Array.isArray(orderData) ? orderData : []);
+
     } catch (error) {
-      setMessage(error.message);
+      console.error("Dashboard loading error:", error);
+      setMessage(`Could not load dashboard: ${error.message}`);
+    } finally {
+      setMenuLoading(false);
     }
   }
 
@@ -244,7 +279,6 @@ function App() {
     if (token && user) {
       loadDashboard();
     }
-    // Dashboard refreshes when the signed-in session changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, user]);
 
@@ -690,60 +724,76 @@ function App() {
                 ))}
               </div>
 
-              <div className="food-grid">
-                {filteredItems.map(item => (
-                  <article className="food-card" key={item._id}>
-                    <div className="food-image-wrap">
-                      <img
-                        className="food-image"
-                        src={foodImage(item)}
-                        alt={item.name}
-                        loading="lazy"
-                        onError={e => {
-                          e.currentTarget.src = FALLBACK_IMAGE;
-                        }}
-                      />
-
-                      <span className={`stock-tag ${item.stock <= 5 ? "low-stock" : ""}`}>
-                        {item.stock > 0 ? `${item.stock} available` : "Sold out"}
-                      </span>
-                    </div>
-
-                    <div className="food-details">
-                      <div className="food-category">{getCategory(item.name)}</div>
-                      <h3>{item.name}</h3>
-                      <p>{item.description}</p>
-
-                      <div className="food-card-bottom">
-                        <strong className="food-price">₹{item.price}</strong>
-
-                        {isStaff ? (
-                          <div className="staff-food-actions">
-                            <button className="small-action" onClick={() => updateStock(item)}>
-                              Stock
-                            </button>
-                            <button className="small-action delete-action" onClick={() => deleteFood(item._id)}>
-                              Delete
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            className="add-button"
-                            disabled={item.stock <= 0}
-                            onClick={() => addToCart(item)}
-                          >
-                            {item.stock <= 0 ? "Sold Out" : "+ Add"}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              {filteredItems.length === 0 && (
+              {menuLoading && items.length === 0 ? (
                 <div className="empty-state">
-                  No food items found. Try another search.
+                  <h2>Loading delicious food...</h2>
+                  <p>Please wait while we load the menu.</p>
+                </div>
+              ) : (
+                <div className="food-grid">
+                  {filteredItems.map(item => (
+                    <article className="food-card" key={item._id}>
+                      <div className="food-image-wrap">
+                        <img
+                          className="food-image"
+                          src={foodImage(item)}
+                          alt={item.name}
+                          loading="lazy"
+                          onError={e => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = FALLBACK_IMAGE;
+                          }}
+                        />
+
+                        <span className={`stock-tag ${item.stock <= 5 ? "low-stock" : ""}`}>
+                          {item.stock > 0 ? `${item.stock} available` : "Sold out"}
+                        </span>
+                      </div>
+
+                      <div className="food-details">
+                        <div className="food-category">{getCategory(item.name)}</div>
+                        <h3>{item.name}</h3>
+                        <p>{item.description}</p>
+
+                        <div className="food-card-bottom">
+                          <strong className="food-price">₹{item.price}</strong>
+
+                          {isStaff ? (
+                            <div className="staff-food-actions">
+                              <button className="small-action" onClick={() => updateStock(item)}>
+                                Stock
+                              </button>
+                              <button className="small-action delete-action" onClick={() => deleteFood(item._id)}>
+                                Delete
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              className="add-button"
+                              disabled={item.stock <= 0}
+                              onClick={() => addToCart(item)}
+                            >
+                              {item.stock <= 0 ? "Sold Out" : "+ Add"}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {!menuLoading && filteredItems.length === 0 && (
+                <div className="empty-state">
+                  <h2>No food items found</h2>
+                  <p>
+                    {items.length === 0
+                      ? "The menu is currently empty. Please refresh or contact the administrator."
+                      : "Try another search or category."}
+                  </p>
+                  <button className="outline-button" onClick={loadDashboard}>
+                    ↻ Reload Menu
+                  </button>
                 </div>
               )}
 
